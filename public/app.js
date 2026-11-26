@@ -101,6 +101,7 @@ async function refresh() {
     state.offset = data.serverNow - Date.now();
     state.byDoor = Object.fromEntries(data.doors.map((d) => [d.door, d]));
     opened = new Set(store.get(openedKey(), []));
+    for (const d of data.doors) if (d.opened) opened.add(d.door);
     applySettings(data.settings);
     render();
     tick();
@@ -216,6 +217,7 @@ $('#board').addEventListener('click', (e) => {
     el.classList.remove('ready');
     opened.add(door);
     store.set(openedKey(), [...opened]);
+    postChoice({ door, action: 'open' }).catch(() => {});
     const r = el.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, 120);
     setTimeout(() => openCard(door), 850);

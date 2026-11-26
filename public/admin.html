@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Whole Year</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#050d0a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .wrap { padding-top: 72px; }
+
+    /* gate */
+    .gate { display: grid; place-items: center; min-height: calc(100vh - 140px); }
+    .gate .card-wrap { opacity: 1; transform: none; margin-top: 46px; }
+    .gate .card { padding: 64px clamp(24px, 6vw, 44px) 40px; }
+    .gate h1 { margin: 0 0 6px; font: italic 600 clamp(2rem, 7vw, 2.6rem)/1.05 var(--display); color: var(--wine); }
+    .gate p { margin: 0 0 22px; font: italic 500 1.1rem/1.4 var(--display); color: #6a5236; }
+    .field { position: relative; max-width: 300px; margin: 0 auto 16px; }
+    .field input {
+      width: 100%; padding: 14px 16px; border-radius: 99px; border: 0; outline: none; text-align: center;
+      font: 600 13px/1 var(--caps); letter-spacing: .3em; color: var(--ink); background: rgba(255, 255, 255, .6);
+      box-shadow: inset 0 0 0 1px rgba(138, 100, 32, .45), inset 0 2px 6px rgba(60, 40, 10, .12);
+    }
+    .field input:focus { box-shadow: inset 0 0 0 1.5px #8a6420, 0 0 0 4px rgba(216, 178, 90, .25); }
+    .gate .btn { min-width: 180px; }
+    .err { min-height: 1.3em; margin: 14px 0 0 !important; color: #a81d2a !important; font-style: italic; }
+    .card.nope { animation: nope .45s cubic-bezier(.36, .07, .19, .97); }
+    @keyframes nope { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+
+    /* reveal */
+    .year[hidden], .gate[hidden] { display: none; }
+    .section-head { text-align: center; margin: 56px 0 26px; }
+    .section-head h2 {
+      margin: 0; font: italic 500 clamp(2.2rem, 7vw, 3.6rem)/1 var(--display);
+      background: var(--foil); background-size: 250% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .section-head p { margin: 10px 0 0; font: italic 500 1.15rem/1.4 var(--display); color: var(--cream-dim); }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .plan {
+      position: relative; display: flex; flex-direction: column; border-radius: 8px; overflow: hidden; color: var(--ink);
+      background: radial-gradient(130% 90% at 50% 0%, rgba(255, 252, 244, .9), transparent 60%), #f3e8d2;
+      box-shadow: inset 0 0 0 1px rgba(201, 162, 79, .8), 0 24px 60px rgba(0, 0, 0, .5);
+      animation: rise .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--i, 0s);
+    }
+    .plan .pic { position: relative; aspect-ratio: 3 / 2; background: #1a1008 center / cover no-repeat; }
+    .plan .pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(10, 6, 2, .55)); }
+    .plan .month {
+      position: absolute; left: 16px; bottom: 12px; z-index: 1; font: 700 clamp(1.6rem, 5vw, 2rem)/1 var(--caps);
+      background: var(--foil); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .8));
+    }
+    .plan .opens {
+      position: absolute; right: 12px; top: 12px; z-index: 1; padding: 6px 10px 5px; border-radius: 99px;
+      font: 700 8.5px/1 var(--caps); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-hi);
+      background: rgba(10, 8, 4, .7); box-shadow: inset 0 0 0 1px rgba(216, 178, 90, .5); backdrop-filter: blur(4px);
+    }
+    .plan .txt { padding: 20px 22px 24px; text-align: center; flex: 1; }
+    .plan .eyebrow2 { margin: 0 0 8px; font: 600 10px/1 var(--caps); letter-spacing: .28em; text-transform: uppercase; color: #8a6420; }
+    .plan h3 { margin: 0 0 10px; font: italic 600 1.7rem/1.08 var(--display); color: var(--wine); text-wrap: balance; }
+    .plan p.body { margin: 0; font-size: 1.15rem; line-height: 1.5; color: #3a2a1c; }
+    .plan .status {
+      display: inline-block; margin-top: 14px; padding: 6px 12px 5px; border-radius: 6px;
+      font: 700 9px/1.3 var(--caps); letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(30, 100, 60, .9); box-shadow: inset 0 0 0 1.5px rgba(40, 110, 70, .6);
+    }
+    .plan .status.swapped { color: #8e1622; box-shadow: inset 0 0 0 1.5px rgba(142, 22, 34, .5); }
+    .plan .status.deciding { color: #8a6420; box-shadow: inset 0 0 0 1.5px rgba(138, 100, 32, .5); }
+    .plan.alt { background: radial-gradient(130% 90% at 50% 0%, rgba(240, 255, 246, .7), transparent 60%), #e8eee2; }
+    .plan.alt .month { font-size: 1.1rem; letter-spacing: .22em; }
+
+    .toolbar { display: flex; justify-content: center; margin-top: 48px; }
+    .toolbar .btn.ghost { color: var(--gold); box-shadow: inset 0 0 0 1px rgba(216, 178, 90, .45); }
+  </style>
+</head>
+<body>
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="wax" cx="38%" cy="32%" r="75%">
+        <stop offset="0" stop-color="#c0303c"/><stop offset=".45" stop-color="#8e1622"/><stop offset="1" stop-color="#4a070e"/>
+      </radialGradient>
+    </defs>
+  </svg>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="bokeh" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="gate" id="gate">
+      <div class="card-wrap">
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="url(#wax)"/><circle cx="50" cy="50" r="33" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="2.2"/></svg>
+          <span>
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#7a111b" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          </span>
+        </div>
+        <form class="card" id="form" autocomplete="off">
+          <p class="card-eyebrow">For your eyes only</p>
+          <h1>The Whole Year</h1>
+          <p>Every month, every alternate, all at once.</p>
+          <div class="field"><input id="pw" type="password" placeholder="PASSWORD" aria-label="Password" autofocus></div>
+          <button class="btn gold" type="submit" id="go">Unlock</button>
+          <p class="err" id="err" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="year" id="year" hidden>
+      <header class="hero">
+        <p class="eyebrow"><span class="line"></span><span id="yr">2027</span><span class="line"></span></p>
+        <h1 class="title">The Whole Year</h1>
+        <p class="sub">Twelve dates, one for every month.</p>
+      </header>
+      <div class="grid" id="months"></div>
+
+      <div class="section-head">
+        <h2>The Alternates</h2>
+        <p>If she isn&rsquo;t feeling a month, she can swap in one of these.</p>
+      </div>
+      <div class="grid" id="alts"></div>
+
+      <div class="toolbar"><button class="btn ghost" id="lock">Lock it back up</button></div>
+    </section>
+  </main>
+
+  <script type="module">
+    const $ = (s) => document.querySelector(s);
+    const KEY = 'advent-admin-pw';
+    const ss = {
+      get() { try { return sessionStorage.getItem(KEY); } catch { return null; } },
+      set(v) { try { v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY); } catch {} },
+    };
+
+    function el(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+
+    function planCard(p, i, { label, eyebrow, opens, status }) {
+      const card = el('article', 'plan' + (opens ? '' : ' alt'));
+      card.style.setProperty('--i', `${i * 0.05}s`);
+      const pic = el('div', 'pic');
+      if (p.image) pic.style.backgroundImage = `url("${p.image}")`;
+      pic.append(el('span', 'month', label));
+      if (opens) pic.append(el('span', 'opens', `Opens ${opens}`));
+      const txt = el('div', 'txt');
+      txt.append(el('p', 'eyebrow2', eyebrow), el('h3', null, p.title), el('p', 'body', p.body));
+      if (status) txt.append(el('span', `status ${status.kind}`, status.text));
+      card.append(pic, txt);
+      return card;
+    }
+
+    const STATUS = {
+      kept: () => ({ kind: 'kept', text: 'She kept this one' }),
+      swapped: (m) => ({ kind: 'swapped', text: `She swapped it for: ${m.swappedFor}` }),
+      deciding: () => ({ kind: 'deciding', text: 'She’s deciding' }),
+    };
+
+    function show(data) {
+      $('#yr').textContent = data.settings.dateYear;
+      $('#months').replaceChildren(...data.months.map((m, i) =>
+        planCard(m, i, { label: m.month, eyebrow: `Date No. ${m.door}`, opens: m.opens, status: m.status && STATUS[m.status](m) })));
+      $('#alts').replaceChildren(...data.alternates.map((a, i) =>
+        planCard(a, i, { label: 'Alternate', eyebrow: `Option ${i + 1} of ${data.alternates.length}` })));
+      $('#gate').hidden = true;
+      $('#year').hidden = false;
+      scrollTo(0, 0);
+    }
+
+    async function unlock(password, quiet = false) {
+      $('#go').disabled = true;
+      $('#err').textContent = '';
+      try {
+        const res = await fetch('/api/admin', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ password }),
+        });
+        if (res.status === 401) throw new Error('nope');
+        if (!res.ok) throw new Error('down');
+        ss.set(password);
+        show(await res.json());
+      } catch (e) {
+        ss.set(null);
+        if (quiet) return;
+        $('#err').textContent = e.message === 'nope' ? 'That’s not it.' : 'Something went wrong. Try again.';
+        const card = $('#form');
+        card.classList.remove('nope');
+        void card.offsetWidth;
+        card.classList.add('nope');
+        $('#pw').select();
+      } finally {
+        $('#go').disabled = false;
+      }
+    }
+
+    $('#form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pw = $('#pw').value;
+      if (pw) unlock(pw);
+    });
+
+    $('#lock').addEventListener('click', () => {
+      ss.set(null);
+      $('#pw').value = '';
+      $('#year').hidden = true;
+      $('#gate').hidden = false;
+      $('#months').replaceChildren();
+      $('#alts').replaceChildren();
+      $('#pw').focus();
+    });
+
+    const saved = ss.get();
+    if (saved) unlock(saved, true);
+  </script>
+</body>
+</html>

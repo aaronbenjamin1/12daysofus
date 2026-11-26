@@ -22,6 +22,7 @@ export async function GET(request) {
 
 // POST { door, action: 'reveal' }               → draw a random alternate from the pool (sticky)
 // POST { door, action: 'pick', pick: 'original' | 'alternate' } → final, can't be changed
+// POST { door, action: 'open' }                → remember the door was opened (any device)
 // POST { action: 'reset' }  (preview only)      → clear preview state
 export async function POST(request) {
   const url = new URL(request.url);
@@ -47,6 +48,15 @@ export async function POST(request) {
 
   const s = (state[door] ||= {});
   const view = () => doorView(door, now, all, state);
+  if (body.action === 'open') {
+    if (s.opened) return json({ ok: true, door: view() });
+    s.opened = true;
+    try {
+      return json({ ok: true, door: view() }, 200, await saveState(request, state, preview));
+    } catch {
+      return json({ error: 'Could not save' }, 502);
+    }
+  }
   if (s.pick) return json({ error: 'Already chosen', door: view() }, 409);
 
   if (body.action === 'reveal') {
