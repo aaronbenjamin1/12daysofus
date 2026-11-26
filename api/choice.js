@@ -1,5 +1,5 @@
 import { months } from '../lib/days.js';
-import { DOORS, isPreview, resolveNow, isUnlocked, doorView, pool, itemContent, json } from '../lib/calendar.js';
+import { DOORS, isHer, isPreview, resolveNow, isUnlocked, doorView, pool, itemContent, json } from '../lib/calendar.js';
 import { loadState, saveState, storeEnabled } from '../lib/store.js';
 
 // GET /api/choice?preview=KEY → what she's chosen so far (needs Redis to see her device's picks).
@@ -34,6 +34,7 @@ export async function POST(request) {
     return json({ error: 'Bad request' }, 400);
   }
 
+  if (!preview && !isHer(request)) return json({ error: 'View only' }, 403);
   const state = await loadState(request, preview);
 
   if (body.action === 'reset') {

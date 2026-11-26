@@ -88,13 +88,19 @@ const store = {
 };
 let opened = new Set();
 const now = () => Date.now() + state.offset;
+const herKey = (() => {
+  const k = new URLSearchParams(location.search).get('k');
+  if (k) store.set('advent-her-key', k);
+  return k || store.get('advent-her-key', '');
+})();
+const apiHeaders = herKey ? { 'x-her-key': herKey } : {};
 const openedKey = () => `${state.data.preview ? 'advent-preview' : 'advent'}-opened-${state.data.year}`;
 
 async function refresh() {
   if (state.refreshing) return;
   state.refreshing = true;
   try {
-    const res = await fetch('/api/calendar' + location.search, { cache: 'no-store' });
+    const res = await fetch('/api/calendar' + location.search, { cache: 'no-store', headers: apiHeaders });
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
     state.data = data;
@@ -115,7 +121,7 @@ async function refresh() {
 async function postChoice(payload) {
   const res = await fetch('/api/choice' + location.search, {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', ...apiHeaders },
     body: JSON.stringify(payload),
   });
   const data = await res.json().catch(() => ({}));
@@ -217,7 +223,7 @@ $('#board').addEventListener('click', (e) => {
     el.classList.remove('ready');
     opened.add(door);
     store.set(openedKey(), [...opened]);
-    postChoice({ door, action: 'open' }).catch(() => {});
+    if (state.data.canChoose) postChoice({ door, action: 'open' }).catch(() => {});
     const r = el.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, 120);
     setTimeout(() => openCard(door), 850);
@@ -315,8 +321,12 @@ function fillCard() {
   }));
 
   const decided = Boolean(info.pick);
-  $('#choose').hidden = decided;
-  $('#choose-hint').hidden = decided;
+  const viewOnly = !state.data.canChoose;
+  $('#choose').hidden = decided || viewOnly;
+  $('#choose-hint').hidden = decided && !viewOnly;
+  $('#choose-hint').textContent = viewOnly
+    ? (decided ? 'Her choice is locked in.' : 'View only. The choosing is hers.')
+    : 'Once you choose, it’s final.';
   if (!decided) {
     const flip = $('#btn-flip');
     if (!info.offered) {

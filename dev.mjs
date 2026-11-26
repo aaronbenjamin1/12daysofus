@@ -1,6 +1,7 @@
 // Local preview: `npm run dev` → http://localhost:3000
 // Preview links: http://localhost:3000/?preview=dev  (everything unlocked)
 //                http://localhost:3000/?preview=dev&asOf=2026-12-08T21:30  (pretend it's that moment, Pacific)
+// Her link:      http://localhost:3000/?k=her  (anyone without it is view-only)
 // Admin page:    http://localhost:3000/admin  (password: dev)
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -9,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 process.env.PREVIEW_KEY ??= 'dev';
 process.env.ADMIN_PASSWORD ??= 'dev';
+process.env.HER_KEY ??= 'her';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 const routes = { '/api/calendar': await import('./api/calendar.js'), '/api/choice': await import('./api/choice.js'), '/api/admin': await import('./api/admin.js') };
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
