@@ -322,9 +322,11 @@ function fillCard() {
 
   const decided = Boolean(info.pick);
   const viewOnly = !state.data.canChoose;
-  $('#choose').hidden = decided || viewOnly;
-  $('#choose-hint').hidden = decided && !viewOnly;
-  $('#choose-hint').textContent = viewOnly
+  $('#choose').hidden = decided || viewOnly || info.fixed;
+  $('#choose-hint').hidden = decided && !viewOnly && !info.fixed;
+  $('#choose-hint').textContent = info.fixed
+    ? 'Tickets in hand. No swapping this one.'
+    : viewOnly
     ? (decided ? 'Her choice is locked in.' : 'View only. The choosing is hers.')
     : 'Once you choose, it’s final.';
   if (!decided) {

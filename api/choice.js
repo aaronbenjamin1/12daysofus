@@ -61,6 +61,7 @@ export async function POST(request) {
   if (s.pick) return json({ error: 'Already chosen', door: view() }, 409);
 
   if (body.action === 'reveal') {
+    if (months[door - 1].fixed) return json({ error: 'This one is set', door: view() }, 409);
     if (!s.offered) {
       const options = pool(state);
       if (!options.length) return json({ error: 'No alternates left', door: view() }, 409);
